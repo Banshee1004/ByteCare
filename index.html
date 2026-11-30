@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta
+        name="description"
+        content="ByteCare: sistema web de soporte técnico freelance con clientes, servicios, cotizaciones y reportes."
+    >
+    <meta name="theme-color" content="#345dff">
+
+    <title>ByteCare</title>
+
+    <link rel="icon" href="sistema/img/bytecare-mark.svg" type="image/svg+xml">
+    <!-- Mismos estilos del sistema -->
+    <link rel="stylesheet" href="sistema/css/styles.css">
+</head>
+
+<body>
+    <header class="site-header">
+        <div class="container header-inner">
+            <a class="brand" href="#inicio" aria-label="ByteCare, inicio">
+                <img src="sistema/img/bytecare-logo.svg" alt="ByteCare">
+            </a>
+
+            <nav class="nav" aria-label="Navegación de la portada">
+                <a href="#arquitectura">Cómo funciona</a>
+                <a href="#base-de-datos">Base de datos</a>
+                <a href="#equipo">Equipo</a>
+            </nav>
+
+            <div class="header-actions">
+                <a
+                    class="btn btn-primary btn-small"
+                    href="https://bytecare.infinityfreeapp.com/"
+                    target="_blank"
+                    rel="noopener"
+                >
+                    Abrir ByteCare <span class="arrow">↗</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main id="inicio">
+        <!-- Presentación -->
+        <section class="page-hero">
+            <div class="container page-hero-grid">
+                <div>
+                    <div class="eyebrow">Proyecto · Desarrollo de Software V</div>
+
+                    <h1>Soporte técnico y cotizaciones, en un solo sistema.</h1>
+
+                    <p>
+                        ByteCare es un sistema web para un negocio freelance de soporte
+                        técnico: muestra el catálogo de servicios, registra clientes,
+                        prepara cotizaciones con cálculos automáticos y genera reportes
+                        filtrables exportables a CSV.
+                    </p>
+
+                    <div class="hero-actions" style="margin-top: 26px;">
+                        <a
+                            class="btn btn-primary"
+                            href="https://bytecare.infinityfreeapp.com/"
+                            target="_blank"
+                            rel="noopener"
+                        >
+                            Abrir el sistema <span class="arrow">↗</span>
+                        </a>
+
+                        <a class="btn btn-outline" id="repo-link" href="https://github.com/">
+                            Ver el código en GitHub
+                        </a>
+                    </div>
+                </div>
+
+                <div class="page-badge">
+                    <span></span>
+                    Sistema en línea con MySQL
+                </div>
+            </div>
+        </section>
+
+        <!-- Por qué el sistema está en InfinityFree -->
+        <section class="section steps-section" id="arquitectura">
+            <div class="container">
+                <div class="eyebrow">Cómo funciona</div>
+
+                <h2>Tres capas trabajando juntas.</h2>
+
+                <p class="lead">
+                    GitHub Pages solo publica archivos estáticos (HTML, CSS y JavaScript):
+                    no ejecuta PHP ni tiene MySQL. Por eso el sistema completo está
+                    publicado en InfinityFree, y este repositorio guarda el código
+                    y la estructura de la base de datos.
+                </p>
+
+                <div class="steps-grid">
+                    <article class="step-card">
+                        <div class="step-no">01</div>
+                        <h3>Interfaz</h3>
+                        <p>
+                            HTML, CSS y JavaScript. Muestra las pantallas, valida los
+                            formularios y calcula los importes en vivo.
+                        </p>
+                    </article>
+
+                    <article class="step-card">
+                        <div class="step-no">02</div>
+                        <h3>API en PHP</h3>
+                        <p>
+                            Recibe las peticiones con fetch(), controla la sesión del
+                            administrador y vuelve a validar y calcular cada dato.
+                        </p>
+                    </article>
+
+                    <article class="step-card">
+                        <div class="step-no">03</div>
+                        <h3>Base de datos MySQL</h3>
+                        <p>
+                            Guarda clientes, servicios, cotizaciones y su detalle,
+                            con relaciones y restricciones que protegen los datos.
+                        </p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Base de datos -->
+        <section class="section section-soft" id="base-de-datos">
+            <div class="container">
+                <div class="section-head">
+                    <div>
+                        <div class="eyebrow">Base de datos</div>
+                        <h2>Cuatro tablas relacionadas.</h2>
+                        <p class="lead">MySQL (MariaDB) · archivo <code>database/ByteCare.sql</code></p>
+                    </div>
+                </div>
+
+                <div class="service-grid">
+                    <article class="service-card" style="--card-accent:#345dff;--card-tint:#e8edff">
+                        <div class="service-tag">TABLA</div>
+                        <h3>clientes</h3>
+                        <p>id, nombre, correo (único), teléfono y fecha de registro.</p>
+                        <div class="service-card-bottom">
+                            <span class="service-price"><small>Datos de contacto</small></span>
+                        </div>
+                    </article>
+
+                    <article class="service-card" style="--card-accent:#7652f6;--card-tint:#f0e9ff">
+                        <div class="service-tag">TABLA</div>
+                        <h3>servicios</h3>
+                        <p>id, nombre y precio (no negativo). Es el catálogo público.</p>
+                        <div class="service-card-bottom">
+                            <span class="service-price"><small>Catálogo y precios</small></span>
+                        </div>
+                    </article>
+
+                    <article class="service-card" style="--card-accent:#68962b;--card-tint:#edfad2">
+                        <div class="service-tag">TABLA</div>
+                        <h3>cotizaciones</h3>
+                        <p>id, código único, cliente, fecha, subtotal, impuesto y total.</p>
+                        <div class="service-card-bottom">
+                            <span class="service-price"><small>Encabezado</small></span>
+                        </div>
+                    </article>
+
+                    <article class="service-card" style="--card-accent:#d94d83;--card-tint:#ffedf4">
+                        <div class="service-tag">TABLA</div>
+                        <h3>detalle_cotizacion</h3>
+                        <p>Servicio, cantidad, precio unitario aplicado e importe de cada línea.</p>
+                        <div class="service-card-bottom">
+                            <span class="service-price"><small>Líneas de la cotización</small></span>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="steps-grid" style="margin-top: 26px;">
+                    <article class="step-card" style="background: var(--white); border-color: var(--line);">
+                        <h3 style="color: var(--ink);">Relaciones</h3>
+                        <p>
+                            Cada cotización pertenece a un cliente registrado y cada línea
+                            usa un servicio válido. Al eliminar una cotización se eliminan
+                            sus líneas (ON DELETE CASCADE).
+                        </p>
+                    </article>
+
+                    <article class="step-card" style="background: var(--white); border-color: var(--line);">
+                        <h3 style="color: var(--ink);">Regla del impuesto</h3>
+                        <p>
+                            Impuesto del 8 % sobre el subtotal, redondeado a dos decimales.
+                            Ejemplo: 130.00 + 10.40 = B/. 140.40.
+                        </p>
+                    </article>
+
+                    <article class="step-card" style="background: var(--white); border-color: var(--line);">
+                        <h3 style="color: var(--ink);">Precio histórico</h3>
+                        <p>
+                            El precio se guarda en cada línea, así una cotización antigua
+                            no cambia si luego se modifica el precio del servicio.
+                        </p>
+                    </article>
+                </div>
+
+                <div class="cta-panel" style="margin-top: 42px;">
+                    <div>
+                        <div class="eyebrow">Estructura completa</div>
+                        <h2>Descarga el script SQL de la base de datos.</h2>
+                    </div>
+
+                    <a class="btn btn-primary" href="database/ByteCare.sql" download>
+                        Descargar ByteCare.sql <span class="arrow">↓</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Equipo -->
+        <section class="section" id="equipo">
+            <div class="container">
+                <div class="section-head">
+                    <div>
+                        <div class="eyebrow">Equipo</div>
+                        <h2>Quiénes desarrollaron ByteCare.</h2>
+                    </div>
+                </div>
+
+                <div class="service-grid">
+                    <article class="service-card" style="--card-accent:#345dff;--card-tint:#e8edff">
+                        <img src="sistema/img/integrantes/Ashley.jpg" alt="Fotografía de Ashley De La Cruz"
+                             width="88" height="88" style="border-radius:22px;object-fit:cover;margin-bottom:22px">
+                        <div class="service-tag">DISEÑO Y CLIENTES</div>
+                        <h3>Ashley De La Cruz</h3>
+                        <p>Identidad visual, página de inicio, catálogo, navegación y módulo de clientes.</p>
+                    </article>
+
+                    <article class="service-card" style="--card-accent:#7652f6;--card-tint:#f0e9ff">
+                        <img src="sistema/img/integrantes/Eyder.jpeg" alt="Fotografía de Eyder Marchena"
+                             width="88" height="88" style="border-radius:22px;object-fit:cover;margin-bottom:22px">
+                        <div class="service-tag">BASE DE DATOS Y SERVICIOS</div>
+                        <h3>Eyder Marchena</h3>
+                        <p>Base de datos MySQL, conexión con el sistema, datos de prueba y módulo de servicios.</p>
+                    </article>
+
+                    <article class="service-card" style="--card-accent:#68962b;--card-tint:#edfad2">
+                        <img src="sistema/img/integrantes/Eduardo.png" alt="Fotografía de Eduardo Marchena"
+                             width="88" height="88" style="border-radius:22px;object-fit:cover;margin-bottom:22px">
+                        <div class="service-tag">COTIZACIONES Y REPORTES</div>
+                        <h3>Eduardo Marchena</h3>
+                        <p>Módulo de cotizaciones, cálculos automáticos, reportes filtrables y exportación a CSV.</p>
+                    </article>
+
+                    <article class="service-card" style="--card-accent:#d94d83;--card-tint:#ffedf4">
+                        <div class="service-tag">TECNOLOGÍAS</div>
+                        <h3>Cómo está hecho</h3>
+                        <p>HTML, CSS y JavaScript en la interfaz; PHP con PDO en la API; MySQL (MariaDB) en InfinityFree.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-bottom">
+            <span>© 2026 ByteCare · Desarrollo de Software V</span>
+            <a href="https://bytecare.infinityfreeapp.com/" target="_blank" rel="noopener">bytecare.infinityfreeapp.com</a>
+        </div>
+    </footer>
+
+    <script>
+        /*
+        Arma el enlace al repositorio a partir de la dirección de GitHub Pages:
+        https://usuario.github.io/repositorio/  ->  https://github.com/usuario/repositorio
+         */
+        (function () {
+            var host = location.hostname;
+            if (!host.endsWith('.github.io')) return;
+
+            var user = host.replace('.github.io', '');
+            var repo = location.pathname.split('/').filter(Boolean)[0];
+
+            document.getElementById('repo-link').href =
+                'https://github.com/' + user + (repo ? '/' + repo : '');
+        })();
+    </script>
+</body>
+</html>
