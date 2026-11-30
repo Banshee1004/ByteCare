@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#345dff">
+
+    <title>Gestionar servicios</title>
+
+    <link
+        rel="icon"
+        href="img/bytecare-mark.svg"
+        type="image/svg+xml"
+    >
+    <link rel="stylesheet" href="css/styles.css">
+
+    <script src="js/site.js" defer></script>
+    <script src="js/servicios-admin.js" defer></script>
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    >    
+</head>
+
+<body data-protected="true">
+    <header class="site-header">
+        <div class="container header-inner">
+            <a
+                class="brand"
+                href="index.html"
+                aria-label="ByteCare, inicio"
+            >
+                <img src="img/bytecare-logo.svg" alt="ByteCare">
+            </a>
+
+            <button
+                class="mobile-toggle"
+                type="button"
+                aria-label="Abrir menú"
+                aria-expanded="false"
+            >
+                ☰
+            </button>
+
+            <nav
+                class="nav"
+                aria-label="Navegación principal"
+            >
+                <a href="index.html">Inicio</a>
+                <a href="servicios.html">Catálogo</a>
+                <a class="active" href="servicios-admin.html">
+                    Servicios
+                </a>
+                <a href="clientes.html">Clientes</a>
+                <a href="cotizacion.html">Cotización</a>
+                <a href="reportes.html">Reportes</a>
+            </nav>
+
+            <div class="header-actions">
+                <button
+                    class="btn btn-outline btn-small"
+                    type="button"
+                    data-logout
+                >
+                    Salir ↗
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="admin-shell">
+        <div class="container">
+            <div class="admin-top">
+                <div>
+                    <div class="eyebrow">Panel de gestión</div>
+
+                    <h1>Servicios</h1>
+
+                    <p>
+                        Administra los nombres y precios que aparecen
+                        en el catálogo y las nuevas cotizaciones.
+                    </p>
+                </div>
+
+                <span class="counter-pill" id="service-count">
+                    0 servicios
+                </span>
+            </div>
+
+            <nav
+                class="admin-links"
+                aria-label="Secciones de gestión"
+            >
+                <a class="active" href="servicios-admin.html">
+                    Servicios
+                </a>
+                <a href="clientes.html">Clientes</a>
+                <a href="cotizacion.html">Nueva cotización</a>
+                <a href="reportes.html">Reportes</a>
+            </nav>
+
+            <div
+                id="admin-services-status"
+                class="status"
+                role="status"
+            ></div>
+
+            <div class="admin-layout">
+                <section class="panel">
+                    <div class="panel-head">
+                        <div>
+                            <h2 id="service-form-title">
+                                Añadir servicio
+                            </h2>
+                        </div>
+                    </div>
+
+                    <form id="service-form" class="form-stack">
+                        <input type="hidden" id="service-id">
+
+                        <div class="form-field">
+                            <label for="service-name">
+                                Nombre del servicio
+                            </label>
+
+                            <input
+                                class="field"
+                                id="service-name"
+                                name="nombre"
+                                maxlength="30"
+                                autocomplete="off"
+                                required
+                                placeholder="Ej. Mantenimiento Preventivo PC"
+                            >
+                        </div>
+
+                        <div class="form-field">
+                            <label for="service-price">
+                                Precio (B/.)
+                            </label>
+
+                            <input
+                                class="field"
+                                id="service-price"
+                                name="precio"
+                                type="number"
+                                min="0"
+                                max="99999999.99"
+                                step="0.01"
+                                required
+                                placeholder="35.00"
+                            >
+                        </div>
+
+                        <div class="form-actions">
+                            <button
+                                class="btn btn-primary"
+                                id="service-save"
+                                type="submit"
+                            >
+                                Guardar servicio
+                            </button>
+
+                            <button
+                                class="btn btn-outline"
+                                id="service-cancel"
+                                type="button"
+                                hidden
+                            >
+                                Cancelar
+                            </button>
+                        </div>
+                    </form>
+                </section>
+
+                <section class="panel">
+                    <div class="panel-head">
+                        <div>
+                            <h2>Catálogo administrado</h2>
+                        </div>
+
+                        <div class="toolbar">
+                            <div class="search-wrap">
+                                <span
+                                    class="search-symbol"
+                                    aria-hidden="true"
+                                >
+                                    ⌕
+                                </span>
+
+                                <input
+                                    class="field"
+                                    id="admin-service-search"
+                                    type="search"
+                                    placeholder="Buscar servicio…"
+                                    aria-label="Buscar servicios"
+                                >
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Servicio</th>
+                                    <th>Precio</th>
+                                    <th>Acciones</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="admin-services-body">
+                                <tr>
+                                    <td colspan="3" class="table-empty">
+                                        Cargando servicios…
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-main">
+            <div class="footer-brand">
+                <a href="index.html" aria-label="ByteCare, inicio">
+                    <img src="img/bytecare-logo.svg" alt="ByteCare">
+                </a>
+                <p>Soporte técnico freelance.</p>
+            </div>
+
+            <div class="footer-column">
+                <h2>Explorar</h2>
+                <a href="servicios.html">Servicios</a>
+                <a href="index.html#como-funciona">Cómo funciona</a>
+                <a href="nosotros.html">Sobre nosotros</a>
+            </div>
+
+            <div class="footer-column">
+                <h2>Gestión</h2>
+                <a href="acceso.html">Acceso al panel</a>
+            </div>
+
+            <div class="footer-column">
+                <h2>Redes sociales</h2>
+                <div class="footer-socials">
+                    <a href="https://www.instagram.com/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Instagram">
+                        <i class="fa-brands fa-instagram"></i>
+                    </a>
+
+                    <a href="https://www.facebook.com/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Facebook">
+                        <i class="fa-brands fa-facebook-f"></i>
+                    </a>
+
+                    <a href="https://x.com/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="X">
+                        <i class="fa-brands fa-x-twitter"></i>
+                    </a>
+
+                    <a href="https://www.tiktok.com/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="TikTok">
+                        <i class="fa-brands fa-tiktok"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="container footer-bottom">
+            <span>© <span id="current-year">2026</span> ByteCare. Todos los derechos reservados.</span>
+            <span>Soporte técnico y cotizaciones.</span>
+        </div>
+    </footer>
+    <script>document.getElementById("current-year").textContent = new Date().getFullYear();</script>
+</body>
+</html>

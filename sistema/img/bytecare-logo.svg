@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="184" height="44" viewBox="0 0 184 44" fill="none">
+  <rect x="1" y="3" width="38" height="38" rx="13" fill="#345DFF"/>
+  <path d="M11 14.5L19.5 10L28.5 14.5V24.5L19.5 30L11 25V14.5Z" fill="#D8FF75"/>
+  <path d="M17 18L21.5 15.5L25 17.5V22.5L20.5 25L17 23V18Z" fill="#345DFF"/>
+  <path d="M12 29.5L20 34L28 29.5" stroke="#FFFFFF" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="48" y="29" fill="#11132D" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="800" letter-spacing="-1.1">ByteCare</text>
+</svg>

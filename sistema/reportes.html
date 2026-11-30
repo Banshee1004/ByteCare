@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#345dff">
+
+    <title>Reportes</title>
+
+    <link
+        rel="icon"
+        href="img/bytecare-mark.svg"
+        type="image/svg+xml"
+    >
+    <link rel="stylesheet" href="css/styles.css">
+
+    <script src="js/site.js" defer></script>
+    <script src="js/reportes.js" defer></script>
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    >
+</head>
+
+<body data-protected="true">
+    <header class="site-header">
+        <div class="container header-inner">
+            <a
+                class="brand"
+                href="index.html"
+                aria-label="ByteCare, inicio"
+            >
+                <img src="img/bytecare-logo.svg" alt="ByteCare">
+            </a>
+
+            <button
+                class="mobile-toggle"
+                type="button"
+                aria-label="Abrir menú"
+                aria-expanded="false"
+            >
+                ☰
+            </button>
+
+            <nav
+                class="nav"
+                aria-label="Navegación principal"
+            >
+                <a href="index.html">Inicio</a>
+                <a href="servicios.html">Catálogo</a>
+                <a href="servicios-admin.html">Servicios</a>
+                <a href="clientes.html">Clientes</a>
+                <a href="cotizacion.html">Cotización</a>
+                <a class="active" href="reportes.html">Reportes</a>
+            </nav>
+
+            <div class="header-actions">
+                <button
+                    class="btn btn-outline btn-small"
+                    type="button"
+                    data-logout
+                >
+                    Salir ↗
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="admin-shell">
+        <div class="container">
+            <div class="admin-top">
+                <div>
+                    <div class="eyebrow">Panel de gestión</div>
+
+                    <h1>Reportes</h1>
+
+                    <p>
+                        Consulta las cotizaciones guardadas por cliente
+                        y rango de fechas.
+                    </p>
+                </div>
+
+                <a class="btn btn-primary" href="cotizacion.html">
+                    Nueva cotización
+                    <span class="arrow">→</span>
+                </a>
+            </div>
+
+            <nav
+                class="admin-links"
+                aria-label="Secciones de gestión"
+            >
+                <a href="servicios-admin.html">Servicios</a>
+                <a href="clientes.html">Clientes</a>
+                <a href="cotizacion.html">Nueva cotización</a>
+                <a class="active" href="reportes.html">
+                    Reportes
+                </a>
+            </nav>
+
+            <div
+                id="reports-status"
+                class="status"
+                role="status"
+            ></div>
+
+            <section class="panel" style="margin-bottom: 20px;">
+                <div class="panel-head">
+                    <div>
+                        <h2>Filtrar resultados</h2>
+                    </div>
+                </div>
+
+                <form id="report-filters" class="filters-row">
+                    <div class="form-field">
+                        <label for="date-from">Desde</label>
+
+                        <input
+                            class="field"
+                            id="date-from"
+                            type="date"
+                        >
+                    </div>
+
+                    <div class="form-field">
+                        <label for="date-to">Hasta</label>
+
+                        <input
+                            class="field"
+                            id="date-to"
+                            type="date"
+                        >
+                    </div>
+
+                    <div class="form-field">
+                        <label for="filter-client">Cliente</label>
+
+                        <select
+                            class="field"
+                            id="filter-client"
+                        >
+                            <option value="">Todos los clientes</option>
+                        </select>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="code-search">Código</label>
+
+                        <input
+                            class="field"
+                            id="code-search"
+                            type="search"
+                            placeholder="COT-…"
+                        >
+                    </div>
+
+                    <button class="btn btn-primary" type="submit">
+                        Aplicar filtros
+                    </button>
+                </form>
+
+                <div class="toolbar">
+                    <button
+                        class="btn btn-outline btn-small"
+                        type="button"
+                        id="clear-filters"
+                    >
+                        Limpiar filtros
+                    </button>
+
+                    <button
+                        class="btn btn-outline btn-small"
+                        type="button"
+                        id="export-csv"
+                    >
+                        Exportar CSV ↓
+                    </button>
+                </div>
+            </section>
+
+            <div class="stats-row">
+                <div class="stat-card">
+                    <span>Cotizaciones encontradas</span>
+                    <strong id="report-count">—</strong>
+                </div>
+
+                <div class="stat-card">
+                    <span>Subtotal acumulado</span>
+                    <strong id="report-subtotal">—</strong>
+                </div>
+
+                <div class="stat-card">
+                    <span>Total con impuesto</span>
+                    <strong id="report-total">—</strong>
+                </div>
+            </div>
+
+            <section class="panel">
+                <div class="panel-head">
+                    <div>
+                        <h2>Registro de cotizaciones</h2>
+                    </div>
+
+                    <span
+                        class="counter-pill"
+                        id="report-result-label"
+                    >
+                        Sin consultar
+                    </span>
+                </div>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Fecha</th>
+                                <th>N.º cotización</th>
+                                <th>Cliente</th>
+                                <th>Subtotal</th>
+                                <th>Impuesto</th>
+                                <th>Total</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="reports-body">
+                            <tr>
+                                <td colspan="7" class="table-empty">
+                                    Cargando cotizaciones…
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div
+                    id="report-detail"
+                    style="margin-top: 18px;"
+                    hidden
+                ></div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-main">
+            <div class="footer-brand">
+                <a href="index.html" aria-label="ByteCare, inicio">
+                    <img src="img/bytecare-logo.svg" alt="ByteCare">
+                </a>
+                <p>Soporte técnico freelance.</p>
+            </div>
+            <div class="footer-column">
+                <h2>ByteCare</h2>
+                <a href="index.html#como-funciona">Cómo funciona</a>
+                <a href="nosotros.html">Sobre nosotros</a>
+            </div>
+            <div class="footer-column">
+                <h2>Ayuda</h2>
+                <a href="index.html#como-funciona">Soporte y ayuda</a>
+                <a href="acceso.html">Acceso al panel</a>
+            </div>
+            <div class="footer-column">
+                <h2>Redes sociales</h2>
+
+                <div class="footer-socials">
+                    <a href="https://www.instagram.com/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Instagram">
+                        <i class="fa-brands fa-instagram"></i>
+                    </a>
+
+                    <a href="https://www.facebook.com/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Facebook">
+                        <i class="fa-brands fa-facebook-f"></i>
+                    </a>
+
+                    <a href="https://x.com/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="X">
+                        <i class="fa-brands fa-x-twitter"></i>
+                    </a>
+
+                    <a href="https://www.tiktok.com/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="TikTok">
+                        <i class="fa-brands fa-tiktok"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="container footer-bottom">
+            <span>© <span id="current-year">2026</span> ByteCare. Todos los derechos reservados.</span>
+            <span>Soporte técnico y cotizaciones.</span>
+        </div>
+    </footer>
+    <script>document.getElementById("current-year").textContent = new Date().getFullYear();</script>
+</body>
+</html>

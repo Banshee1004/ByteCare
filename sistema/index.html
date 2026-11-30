@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <meta
+        name="description"
+        content="Servicios de soporte técnico freelance y gestión de cotizaciones para ByteCare."
+    >
+    <meta name="theme-color" content="#345dff">
+
+    <title>Inicio</title>
+
+    <link
+        rel="icon"
+        href="img/bytecare-mark.svg"
+        type="image/svg+xml"
+    >
+    <link rel="stylesheet" href="css/styles.css">
+
+    <script src="js/site.js" defer></script>
+    <script src="js/home.js" defer></script>
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    >
+</head>
+
+<body>
+    <header class="site-header">
+        <div class="container header-inner">
+            <a
+                class="brand"
+                href="index.html"
+                aria-label="ByteCare, inicio"
+            >
+                <img src="img/bytecare-logo.svg" alt="ByteCare">
+            </a>
+
+            <button
+                class="mobile-toggle"
+                type="button"
+                aria-label="Abrir menú"
+                aria-expanded="false"
+            >
+                ☰
+            </button>
+
+            <nav
+                class="nav"
+                aria-label="Navegación principal"
+            >
+                <a class="active" href="index.html">Inicio</a>
+                <a href="servicios.html">Servicios</a>
+                <a href="#como-funciona">Cómo funciona</a>
+                <a href="nosotros.html">Nosotros</a>
+            </nav>
+
+            <div class="header-actions">
+                <a
+                    class="btn btn-primary btn-small header-login"
+                    href="acceso.html"
+                >
+                    <span class="login-desktop">Acceso al panel</span>
+                    <span class="login-mobile">Acceso</span>
+                    <span class="arrow">↗</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="container hero-grid">
+                <div class="hero-copy">
+                    <div class="eyebrow">
+                        Soporte técnico freelance
+                    </div>
+
+                    <h1>
+                        Tu equipo,<br>
+                        <span class="gradient-text">
+                            en buenas manos.
+                        </span>
+                    </h1>
+
+                    <p class="lead">
+                        Soluciones informáticas claras, con precios definidos
+                        y cotizaciones organizadas.
+                    </p>
+
+                    <div class="hero-actions">
+                        <a
+                            class="btn btn-primary"
+                            href="servicios.html"
+                        >
+                            Explorar servicios
+                            <span class="arrow">→</span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div class="hero-art hero-art-clean" aria-label="Ilustración de equipos para soporte técnico" role="img">
+                    <div class="art-orb one"></div>
+                    <div class="art-orb two"></div>
+                    <div class="art-orb three"></div>
+                    <span class="art-spark spark-a" aria-hidden="true">✳</span>
+                    <span class="art-spark spark-b" aria-hidden="true">✦</span>
+                    <div class="device-scene" aria-hidden="true">
+                        <div class="device-glow"></div>
+                        <div class="laptop">
+                            <div class="laptop-screen">
+                                <div class="screen-top"><span></span><span></span><span></span></div>
+                                <div class="screen-brand"><span class="screen-mark">B</span><span class="screen-line"></span></div>
+                                <div class="screen-content">
+                                    <span class="screen-card card-blue"></span>
+                                    <span class="screen-card card-lime"></span>
+                                    <span class="screen-card card-purple"></span>
+                                </div>
+                                <div class="screen-chart"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                            </div>
+                            <div class="laptop-base"></div>
+                        </div>
+                        <div class="phone">
+                            <div class="phone-speaker"></div>
+                            <div class="phone-screen">
+                                <span class="phone-logo">B</span>
+                                <span class="phone-line"></span>
+                                <span class="phone-line short"></span>
+                                <span class="phone-action"></span>
+                            </div>
+                        </div>
+                        <div class="float-symbol symbol-check">✓</div>
+                        <div class="float-symbol symbol-wrench">⌘</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+
+        <section class="section" id="servicios-destacados">
+            <div class="container">
+                <div class="section-head">
+                    <div>
+                        <div class="eyebrow">Servicios</div>
+
+                        <h2>Servicios para tu equipo</h2>
+                        <p class="lead">Precios claros para cada necesidad.</p>
+                    </div>
+
+                </div>
+
+                <div
+                    class="service-grid"
+                    id="home-services"
+                    aria-live="polite"
+                >
+                    <article
+                        class="service-card"
+                        style="--card-accent: #345dff; --card-tint: #e8edff;"
+                    >
+                        <div class="service-icon">⌘</div>
+                        <div class="service-tag">CUIDADO</div>
+
+                        <h3>Mantenimiento Preventivo PC</h3>
+
+                        <p>
+                            Revisión y limpieza para mantener tu equipo
+                            en mejores condiciones.
+                        </p>
+
+                        <div class="service-card-bottom">
+                            <span class="service-price">
+                                B/. 35.00
+                            </span>
+
+                            <a
+                                class="card-link"
+                                href="servicios.html"
+                                aria-label="Ver servicios"
+                            >
+                                ↗
+                            </a>
+                        </div>
+                    </article>
+
+                    <article
+                        class="service-card"
+                        style="--card-accent: #7652f6; --card-tint: #f0e9ff;"
+                    >
+                        <div class="service-icon">▣</div>
+                        <div class="service-tag">INSTALACIÓN</div>
+
+                        <h3>Formateo e Instalación SO</h3>
+
+                        <p>
+                            Instalación y configuración inicial
+                            del sistema operativo.
+                        </p>
+
+                        <div class="service-card-bottom">
+                            <span class="service-price">
+                                B/. 50.00
+                            </span>
+
+                            <a
+                                class="card-link"
+                                href="servicios.html"
+                                aria-label="Ver servicios"
+                            >
+                                ↗
+                            </a>
+                        </div>
+                    </article>
+
+                    <article
+                        class="service-card"
+                        style="--card-accent: #68962b; --card-tint: #edfad2;"
+                    >
+                        <div class="service-icon">◇</div>
+                        <div class="service-tag">SEGURIDAD</div>
+
+                        <h3>Remoción de Malware</h3>
+
+                        <p>
+                            Detección y limpieza de software malicioso.
+                        </p>
+
+                        <div class="service-card-bottom">
+                            <span class="service-price">
+                                B/. 45.00
+                            </span>
+
+                            <a
+                                class="card-link"
+                                href="servicios.html"
+                                aria-label="Ver servicios"
+                            >
+                                ↗
+                            </a>
+                        </div>
+                    </article>
+
+                    <article
+                        class="service-card"
+                        style="--card-accent: #d94d83; --card-tint: #ffedf4;"
+                    >
+                        <div class="service-icon">◌</div>
+                        <div class="service-tag">ASISTENCIA</div>
+
+                        <h3>Soporte Remoto por hora</h3>
+
+                        <p>
+                            Orientación y asistencia técnica
+                            a distancia.
+                        </p>
+
+                        <div class="service-card-bottom">
+                            <span class="service-price">
+                                B/. 20.00
+                                <small>/ hora</small>
+                            </span>
+
+                            <a
+                                class="card-link"
+                                href="servicios.html"
+                                aria-label="Ver servicios"
+                            >
+                                ↗
+                            </a>
+                        </div>
+                    </article>
+                </div>
+
+                <p
+                    class="db-note"
+                    id="home-catalog-note"
+                    hidden
+                ></p>
+            </div>
+        </section>
+
+        <section class="section steps-section" id="como-funciona">
+            <div class="container">
+                <div class="eyebrow">Cómo funciona</div>
+
+                <h2>Del problema a la solución.</h2>
+
+                <p class="lead">Tres pasos para preparar y consultar una cotización.</p>
+
+                <div class="steps-grid">
+                    <article class="step-card">
+                        <div class="step-no">01</div>
+
+                        <h3>Elige lo que necesitas</h3>
+
+                        <p>Selecciona los servicios que necesitas.</p>
+                    </article>
+
+                    <article class="step-card">
+                        <div class="step-no">02</div>
+
+                        <h3>Arma la cotización</h3>
+
+                        <p>Indica las cantidades y revisa subtotal, impuesto y total.</p>
+                    </article>
+
+                    <article class="step-card">
+                        <div class="step-no">03</div>
+
+                        <h3>Guarda el registro</h3>
+
+                        <p>Guarda el registro y búscalo por cliente o fecha.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-main">
+            <div class="footer-brand">
+                <a href="index.html" aria-label="ByteCare, inicio">
+                    <img src="img/bytecare-logo.svg" alt="ByteCare">
+                </a>
+                <p>Soporte técnico freelance.</p>
+            </div>
+
+            <div class="footer-column">
+                <h2>Explorar</h2>
+                <a href="servicios.html">Servicios</a>
+                <a href="index.html#como-funciona">Cómo funciona</a>
+                <a href="nosotros.html">Sobre nosotros</a>
+            </div>
+
+            <div class="footer-column">
+                <h2>Gestión</h2>
+                <a href="acceso.html">Acceso al panel</a>
+            </div>
+
+            <div class="footer-column">
+                <h2>Redes sociales</h2>
+                <div class="footer-socials">
+                    <a href="https://www.instagram.com/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Instagram">
+                        <i class="fa-brands fa-instagram"></i>
+                    </a>
+
+                    <a href="https://www.facebook.com/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Facebook">
+                        <i class="fa-brands fa-facebook-f"></i>
+                    </a>
+
+                    <a href="https://x.com/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="X">
+                        <i class="fa-brands fa-x-twitter"></i>
+                    </a>
+
+                    <a href="https://www.tiktok.com/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="TikTok">
+                        <i class="fa-brands fa-tiktok"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="container footer-bottom">
+            <span>© <span id="current-year">2026</span> ByteCare. Todos los derechos reservados.</span>
+            <span>Soporte técnico y cotizaciones.</span>
+        </div>
+    </footer>
+    <script>document.getElementById("current-year").textContent = new Date().getFullYear();</script>
+</body>
+</html>

@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <meta
+        name="description"
+        content="Consulta el catálogo de servicios técnicos de ByteCare y sus precios."
+    >
+    <meta name="theme-color" content="#345dff">
+
+    <title>Servicios</title>
+
+    <link
+        rel="icon"
+        href="img/bytecare-mark.svg"
+        type="image/svg+xml"
+    >
+    <link rel="stylesheet" href="css/styles.css">
+
+    <script src="js/site.js" defer></script>
+    <script src="js/servicios.js" defer></script>
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    >
+</head>
+
+<body>
+    <header class="site-header">
+        <div class="container header-inner">
+            <a
+                class="brand"
+                href="index.html"
+                aria-label="ByteCare, inicio"
+            >
+                <img src="img/bytecare-logo.svg" alt="ByteCare">
+            </a>
+
+            <button
+                class="mobile-toggle"
+                type="button"
+                aria-label="Abrir menú"
+                aria-expanded="false"
+            >
+                ☰
+            </button>
+
+            <nav
+                class="nav"
+                aria-label="Navegación principal"
+            >
+                <a href="index.html">Inicio</a>
+                <a class="active" href="servicios.html">Servicios</a>
+                <a href="index.html#como-funciona">Cómo funciona</a>
+                <a href="nosotros.html">Nosotros</a>
+            </nav>
+
+            <div class="header-actions">
+                <a
+                    class="btn btn-primary btn-small header-login"
+                    href="acceso.html"
+                >
+                    <span class="login-desktop">Acceso al panel</span>
+                    <span class="login-mobile">Acceso</span>
+                    <span class="arrow">↗</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="page-hero">
+            <div class="container page-hero-grid">
+                <div>
+                    <div class="eyebrow">Catálogo ByteCare</div>
+
+                    <h1>Encuentra el soporte que necesitas.</h1>
+
+                    <p>
+                        Revisa los servicios disponibles y sus precios.
+                        El catálogo se consulta desde la base de datos
+                        cuando el sitio esté conectado.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section class="section-soft" style="padding: 34px 0 82px;">
+            <div class="container">
+                <div
+                    id="services-status"
+                    class="status info"
+                    role="status"
+                ></div>
+
+                <div class="catalog-tools">
+                    <div class="search-wrap">
+                        <span
+                            class="search-symbol"
+                            aria-hidden="true"
+                        >
+                            ⌕
+                        </span>
+
+                        <input
+                            id="service-search"
+                            class="field"
+                            type="search"
+                            placeholder="Buscar un servicio…"
+                            aria-label="Buscar servicios"
+                        >
+                    </div>
+
+                    <select
+                        id="service-filter"
+                        class="field"
+                        aria-label="Filtrar servicios"
+                    >
+                        <option value="all">Todos los servicios</option>
+                        <option value="cuidado">Mantenimiento</option>
+                        <option value="instalacion">Instalación</option>
+                        <option value="seguridad">Seguridad</option>
+                        <option value="asistencia">Asistencia remota</option>
+                    </select>
+                </div>
+
+                <div
+                    class="service-grid"
+                    id="services-grid"
+                    aria-live="polite"
+                ></div>
+
+                <p class="db-note" id="catalog-note"></p>
+
+                <div class="cta-panel" style="margin-top: 42px;">
+                    <div>
+                        <div class="eyebrow">
+                            ¿Listo para organizar una cotización?
+                        </div>
+
+                        <h2>
+                            Preparala a detalle en pocos pasos.
+                        </h2>
+                    </div>
+
+                    <a
+                        class="btn btn-primary"
+                        href="acceso.html"
+                    >
+                        Entrar al panel
+                        <span class="arrow">→</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-main">
+            <div class="footer-brand">
+                <a href="index.html" aria-label="ByteCare, inicio">
+                    <img src="img/bytecare-logo.svg" alt="ByteCare">
+                </a>
+                <p>Soporte técnico freelance.</p>
+            </div>
+
+            <div class="footer-column">
+                <h2>Explorar</h2>
+                <a href="servicios.html">Servicios</a>
+                <a href="index.html#como-funciona">Cómo funciona</a>
+                <a href="nosotros.html">Sobre nosotros</a>
+            </div>
+
+            <div class="footer-column">
+                <h2>Gestión</h2>
+                <a href="acceso.html">Acceso al panel</a>
+            </div>
+
+            <div class="footer-column">
+                <h2>Redes sociales</h2>
+                <div class="footer-socials">
+                    <a href="https://www.instagram.com/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Instagram">
+                        <i class="fa-brands fa-instagram"></i>
+                    </a>
+
+                    <a href="https://www.facebook.com/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Facebook">
+                        <i class="fa-brands fa-facebook-f"></i>
+                    </a>
+
+                    <a href="https://x.com/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="X">
+                        <i class="fa-brands fa-x-twitter"></i>
+                    </a>
+
+                    <a href="https://www.tiktok.com/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="TikTok">
+                        <i class="fa-brands fa-tiktok"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="container footer-bottom">
+            <span>© <span id="current-year">2026</span> ByteCare. Todos los derechos reservados.</span>
+            <span>Soporte técnico y cotizaciones.</span>
+        </div>
+    </footer>
+    <script>document.getElementById("current-year").textContent = new Date().getFullYear();</script>
+</body>
+</html>

@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#345dff">
+
+    <title>Cotización</title>
+
+    <link
+        rel="icon"
+        href="img/bytecare-mark.svg"
+        type="image/svg+xml"
+    >
+    <link rel="stylesheet" href="css/styles.css">
+
+    <script src="js/site.js" defer></script>
+    <script src="js/cotizacion.js" defer></script>
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    >
+</head>
+
+<body data-protected="true">
+    <header class="site-header">
+        <div class="container header-inner">
+            <a
+                class="brand"
+                href="index.html"
+                aria-label="ByteCare, inicio"
+            >
+                <img src="img/bytecare-logo.svg" alt="ByteCare">
+            </a>
+
+            <button
+                class="mobile-toggle"
+                type="button"
+                aria-label="Abrir menú"
+                aria-expanded="false"
+            >
+                ☰
+            </button>
+
+            <nav
+                class="nav"
+                aria-label="Navegación principal"
+            >
+                <a href="index.html">Inicio</a>
+                <a href="servicios.html">Catálogo</a>
+                <a href="servicios-admin.html">Servicios</a>
+                <a href="clientes.html">Clientes</a>
+                <a class="active" href="cotizacion.html">
+                    Cotización
+                </a>
+                <a href="reportes.html">Reportes</a>
+            </nav>
+
+            <div class="header-actions">
+                <button
+                    class="btn btn-outline btn-small"
+                    type="button"
+                    data-logout
+                >
+                    Salir ↗
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="admin-shell">
+        <div class="container">
+            <div class="admin-top">
+                <div>
+                    <div class="eyebrow">Panel de gestión</div>
+
+                    <h1 id="quote-page-title">Nueva cotización</h1>
+
+                    <p>
+                        Selecciona un cliente y los servicios.
+                        El total se calcula con el impuesto del 8 %.
+                    </p>
+                </div>
+
+                <a class="btn btn-outline" href="reportes.html">
+                    Ver cotizaciones
+                    <span class="arrow">→</span>
+                </a>
+            </div>
+
+            <nav
+                class="admin-links"
+                aria-label="Secciones de gestión"
+            >
+                <a href="servicios-admin.html">Servicios</a>
+                <a href="clientes.html">Clientes</a>
+                <a class="active" href="cotizacion.html">
+                    Nueva cotización
+                </a>
+                <a href="reportes.html">Reportes</a>
+            </nav>
+
+            <div
+                id="quote-status"
+                class="status"
+                role="status"
+            ></div>
+
+            <div class="quote-layout">
+                <div class="form-stack">
+                    <section class="panel">
+                        <div class="panel-head">
+                            <div>
+                                <h2>1. Datos de la cotización</h2>
+                            </div>
+                        </div>
+
+                        <div class="form-field">
+                            <label for="quote-client">Cliente</label>
+
+                            <select
+                                class="field"
+                                id="quote-client"
+                                required
+                            >
+                                <option value="">
+                                    Cargando clientes…
+                                </option>
+                            </select>
+
+                            <span
+                                class="help"
+                                id="no-clients-help"
+                                hidden
+                            >
+                                Primero debes
+                                <a
+                                    href="clientes.html"
+                                    style="color: var(--blue); font-weight: 800;"
+                                >
+                                    registrar un cliente
+                                </a>.
+                            </span>
+                        </div>
+                    </section>
+
+                    <section class="panel">
+                        <div class="panel-head">
+                            <div>
+                                <h2>2. Servicios</h2>
+                            </div>
+                        </div>
+
+                        <div
+                            id="quote-services"
+                            class="service-pick-list"
+                        >
+                            <div class="table-empty">
+                                Cargando catálogo…
+                            </div>
+                        </div>
+                    </section>
+                </div>
+
+                <aside class="panel summary-panel">
+                    <div class="panel-head">
+                        <div>
+                            <h2>Resumen</h2>
+                            <p>Importes en balboas (B/.)</p>
+                        </div>
+                    </div>
+
+                    <div id="quote-summary-lines">
+                        <div class="summary-line">
+                            <span>Selecciona servicios</span>
+                            <strong>B/. 0.00</strong>
+                        </div>
+                    </div>
+
+                    <div class="summary-line">
+                        <span>Subtotal</span>
+                        <strong id="quote-subtotal">B/. 0.00</strong>
+                    </div>
+
+                    <div class="summary-line">
+                        <span>Impuesto (8 %)</span>
+                        <strong id="quote-tax">B/. 0.00</strong>
+                    </div>
+
+                    <div class="summary-total">
+                        <div>
+                            <span>Total</span>
+                            <strong class="sum-number" id="quote-total">
+                                B/. 0.00
+                            </strong>
+                        </div>
+                    </div>
+
+                    <button
+                        class="btn btn-primary"
+                        id="quote-save"
+                        type="button"
+                    >
+                        Guardar cotización
+                        <span class="arrow">→</span>
+                    </button>
+
+                    <button
+                        class="btn btn-outline"
+                        id="quote-cancel-edit"
+                        type="button"
+                        hidden
+                    >
+                        Salir de edición
+                    </button>
+                </aside>
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-main">
+            <div class="footer-brand">
+                <a href="index.html" aria-label="ByteCare, inicio">
+                    <img src="img/bytecare-logo.svg" alt="ByteCare">
+                </a>
+                <p>Soporte técnico freelance.</p>
+            </div>
+
+            <div class="footer-column">
+                <h2>Explorar</h2>
+                <a href="servicios.html">Servicios</a>
+                <a href="index.html#como-funciona">Cómo funciona</a>
+                <a href="nosotros.html">Sobre nosotros</a>
+            </div>
+
+            <div class="footer-column">
+                <h2>Gestión</h2>
+                <a href="acceso.html">Acceso al panel</a>
+            </div>
+
+            <div class="footer-column">
+                <h2>Redes sociales</h2>
+                <div class="footer-socials">
+                    <a href="https://www.instagram.com/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Instagram">
+                        <i class="fa-brands fa-instagram"></i>
+                    </a>
+
+                    <a href="https://www.facebook.com/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Facebook">
+                        <i class="fa-brands fa-facebook-f"></i>
+                    </a>
+
+                    <a href="https://x.com/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="X">
+                        <i class="fa-brands fa-x-twitter"></i>
+                    </a>
+
+                    <a href="https://www.tiktok.com/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="TikTok">
+                        <i class="fa-brands fa-tiktok"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="container footer-bottom">
+            <span>© <span id="current-year">2026</span> ByteCare. Todos los derechos reservados.</span>
+            <span>Soporte técnico y cotizaciones.</span>
+        </div>
+    </footer>
+    <script>document.getElementById("current-year").textContent = new Date().getFullYear();</script>
+</body>
+</html>
